@@ -1,6 +1,15 @@
 import { motion } from 'framer-motion';
 import { GithubIcon, ExternalLinkIcon } from 'lucide-react';
 const projects = [
+  {
+  title: 'Blogger',
+  description:
+  'A full-stack blogging web application built to learn and practice creating RESTful APIs with Node.js/Express, focusing on secure User Authentication utilizing JSON Web Tokens (JWT) and HTTP-only cookies. Frontend built with React/Vite and hosted on Vercel.',
+  tech: ['React', 'JavaScript', 'Express','Mongodb','Tailwind CSS'],
+  github: 'https://github.com/tharindudev13/Blogger',
+  live: 'https://blogger-ashy-rho.vercel.app/',
+  image:'https://blogger-ashy-rho.vercel.app/home.png'
+},
 {
   title: 'Edusource',
   description:
