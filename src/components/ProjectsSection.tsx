@@ -8,7 +8,7 @@ const projects = [
   tech: ['React', 'JavaScript', 'Flask','Gemini API','Tailwind CSS','Stockfish'],
   github: 'https://github.com/tharindudev13/chess',
   live: 'https://chess.vercel.app/',
-  image:'https://chess.vercel.app/home.png'
+  image:'https://chess.vercel.app/image.png'
 },
   {
   title: 'Blogger',
