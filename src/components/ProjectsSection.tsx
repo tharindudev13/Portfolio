@@ -2,6 +2,15 @@ import { motion } from 'framer-motion';
 import { GithubIcon, ExternalLinkIcon } from 'lucide-react';
 const projects = [
   {
+  title: 'CheckMate.ai',
+  description:
+  '♟️ A fun vibe-coding project for chess review, powered by Stockfish for raw evaluation and the Gemini API for witty, natural AI coaching.',
+  tech: ['React', 'JavaScript', 'Flask','Gemini API','Tailwind CSS','Stockfish'],
+  github: 'https://github.com/tharindudev13/chess',
+  live: 'https://chess.vercel.app/',
+  image:'https://chess.vercel.app/home.png'
+},
+  {
   title: 'Blogger',
   description:
   'A full-stack blogging web application built to learn and practice creating RESTful APIs with Node.js/Express, focusing on secure User Authentication utilizing JSON Web Tokens (JWT) and HTTP-only cookies. Frontend built with React/Vite and hosted on Vercel.',
