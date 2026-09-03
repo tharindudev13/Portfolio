@@ -58,7 +58,7 @@ export function HeroSection() {
             className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
 
             I'm <span className="text-white">Tharindu Devinda</span>.<br />
-            <span className="text-slate-500">Undergraduate .</span>
+            <span className="text-slate-500 text-4xl">Undergraduate.</span>
           </motion.h1>
 
           <motion.p
