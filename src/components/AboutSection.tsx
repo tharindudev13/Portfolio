@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import profilePhoto from '../me.jpg';
 export function AboutSection() {
   return (
     <section id="about" className="py-20 md:py-32 relative">
@@ -27,7 +28,7 @@ export function AboutSection() {
           <div className="h-[1px] flex-1 max-w-xs bg-slate-800" />
         </motion.div>
 
-        <div className="grid md:grid-cols-5 gap-12 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-10 items-center">
           <motion.div
             initial={{
               opacity: 0,
@@ -45,25 +46,22 @@ export function AboutSection() {
               duration: 0.6,
               delay: 0.2
             }}
-            className="md:col-span-3 space-y-6 text-slate-400 leading-relaxed">
+            className="space-y-6 text-slate-400 leading-relaxed">
 
             <p>
-              Hello! My name is Devinda and I enjoy creating things that live on
-              the internet. My interest in web development started back in 2020
-              when I decided to try editing custom Tumblr themes — turns out
-              hacking together HTML & CSS taught me a lot about layout and
-              design!
+              I'm Tharindu Devinda, an Artificial Intelligence undergraduate at
+              the University of Moratuwa who enjoys building practical,
+              full-stack web applications and AI-powered tools.
             </p>
         
             <p>
-              I bridge the gap between design and engineering — combining my
-              technical knowledge with a keen eye for aesthetics to create
-              beautiful, scalable, and performant applications from the database
-              all the way to the browser.
+              I focus on writing clean, scalable code from the database to the
+              browser—combining solid backend architecture with thoughtful,
+              responsive interfaces.
             </p>
             <p>
-              When I'm not at the computer, I'm usually hanging out with my friends,
-              watching sci-fi movies, or exploring local coffee shops.
+              Outside of coding, I enjoy exploring new tech, watching sci-fi
+              movies, and hanging out with friends.
             </p>
           </motion.div>
 
@@ -84,19 +82,19 @@ export function AboutSection() {
               duration: 0.6,
               delay: 0.4
             }}
-            className="md:col-span-2 relative group">
+            className="relative group">
 
             {/* Image Placeholder with styling */}
-            <div className="relative z-10 rounded-lg overflow-hidden border border-slate-800 bg-slate-900 aspect-square md:aspect-[4/5] transition-all duration-300 group-hover:-translate-y-2 group-hover:-translate-x-2">
+            <div className="relative z-10 mx-auto aspect-square w-full max-w-[260px] overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-lg transition-all duration-300 group-hover:-translate-y-2 group-hover:-translate-x-2 md:max-w-[280px]">
               <div className="absolute inset-0 bg-amber-500/10 mix-blend-overlay group-hover:bg-transparent transition-colors duration-300 z-10" />
-              <div className="w-full h-full flex items-center justify-center bg-slate-800">
-                <span className="font-mono text-slate-600 border border-slate-700 px-4 py-2 rounded">
-                  <img src="https://github.com/tharindudev13/Portfolio/blob/main/src/me.jpg?raw=true" alt="Profile Picture"  />
-                </span>
-              </div>
+              <img
+                src={profilePhoto}
+                alt="Tharindu Devinda"
+                className="h-full w-full scale-[1.5] object-cover object-top origin-bottom"
+              />
             </div>
             {/* Decorative border behind image */}
-            <div className="absolute inset-0 border-2 border-amber-500 rounded-lg translate-x-4 translate-y-4 -z-10 transition-all duration-300 group-hover:translate-x-6 group-hover:translate-y-6 blur-sm" />
+            <div className="absolute inset-0 border-2 border-amber-500 rounded-xl translate-x-4 translate-y-4 -z-10 transition-all duration-300 group-hover:translate-x-6 group-hover:translate-y-6 blur-sm" />
           </motion.div>
         </div>
       </div>

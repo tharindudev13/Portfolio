@@ -1,25 +1,28 @@
 import { motion } from 'framer-motion';
 const education = [
 {
-  status: 'Bsc. Hons. in Artificial Intelligence',
-  institution: 'University Of Moratuwa',
+  status: 'B.Sc. (Hons.) in Artificial Intelligence',
+  institution: 'University of Moratuwa',
+  logo: '/uni.png',
   period: '2026 - Present',
   description:
-  'Currently pursuing a Bsc. Hons. in Artificial Intelligence at the University of Moratuwa, where I am gaining a strong foundation in machine learning, data science, and AI ethics. I will be taking courses in algorithms, neural networks, and natural language processing.'
+  'Currently pursuing a B.Sc. (Hons.) in Artificial Intelligence at the University of Moratuwa, where I am gaining a strong foundation in machine learning, data science, and AI ethics. I will be taking courses in algorithms, neural networks, and natural language processing.'
 },
 {
   status: 'G.C.E. Advanced Level',
   institution: 'Thelijjawilla Central College',
+  logo: '/school.png',
   period: '2022 - 2024',
   description:
-  'Stream: Physical Science, Grade: 3A s'
+  'Stream: Physical Science, Grade: 3 As'
 },
 {
   status: 'G.C.E. Ordinary Level',
   institution: 'Thelijjawilla Central College',
+  logo: '/school.png',
   period: '2016 - 2022',
   description:
-  'Grade: 9A s'
+  'Grade: 9 As'
 }];
 
 export function EducationSection() {
@@ -80,8 +83,16 @@ export function EducationSection() {
 
               <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-2 gap-2">
                 <h3 className="text-xl font-bold text-slate-100">
-                  {edu.status}{' '} <br />
-                  <span className="text-amber-400">@ {edu.institution}</span>
+                  {edu.status}
+                  <br />
+                  <span className="flex items-center gap-2.5 text-amber-400">
+                    <img
+                      src={edu.logo}
+                      alt={`${edu.institution} logo`}
+                      className="h-12 w-12 shrink-0 rounded-lg bg-white/90 object-contain p-0.5"
+                    />
+                    <span>{edu.institution}</span>
+                  </span>
                 </h3>
                 <span className="font-mono text-sm text-slate-500 whitespace-nowrap">
                   {edu.period}

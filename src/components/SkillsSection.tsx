@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { CodeIcon, ServerIcon, WrenchIcon } from 'lucide-react';
+import { TechBadge } from './TechBadge';
 const skillCategories = [
 {
   title: 'Frontend',
@@ -8,7 +9,8 @@ const skillCategories = [
   'React',
   'TypeScript',
   'Tailwind CSS',
-  'Redux']
+  'Redux',
+  'Next.js']
 
 },
 {
@@ -17,16 +19,18 @@ const skillCategories = [
   skills: [
   'Python',
   'Java',
-  'SQL',
   'Spring Boot',
-  'express.js',
-  'Node.js']
+  'Node.js',
+  'Express.js',
+  'Flask',
+  'SQL',
+  'MongoDB']
 
 },
 {
   title: 'Tools & Others',
   icon: <WrenchIcon className="w-5 h-5 text-amber-400" />,
-  skills: ['Git', 'Figma','Postman','Docker']
+  skills: ['Git', 'Docker', 'Postman', 'Figma']
 }];
 
 const containerVariants = {
@@ -122,16 +126,12 @@ export function SkillsSection() {
               viewport={{
                 once: true
               }}
-              className="flex flex-wrap gap-2">
+              className="flex flex-wrap gap-2.5">
 
                 {category.skills.map((skill) =>
-              <motion.span
-                key={skill}
-                variants={itemVariants}
-                className="px-3 py-1.5 text-sm font-mono text-slate-300 bg-slate-800/80 border border-slate-700 rounded-md hover:border-amber-500/50 hover:text-amber-300 transition-colors cursor-default">
-
-                    {skill}
-                  </motion.span>
+              <motion.div key={skill} variants={itemVariants}>
+                    <TechBadge name={skill} />
+                  </motion.div>
               )}
               </motion.div>
             </motion.div>

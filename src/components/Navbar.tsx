@@ -47,9 +47,8 @@ export function Navbar() {
         <a
           href="#"
           className="text-xl font-mono font-bold text-slate-100 hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded">
-
           <span className="text-amber-500">&lt;</span>
-           &nbsp;Dev 
+          Tharindu Dev 
           <span className="text-amber-500">/&gt;</span>
         </a>
 

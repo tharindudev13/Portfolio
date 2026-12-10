@@ -1,5 +1,20 @@
+import { useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpIcon } from 'lucide-react';
+import { GraduationCapIcon } from 'lucide-react';
+
+interface TerminalEntry {
+  command: string;
+  response: string;
+}
+
+const terminalResponses: Record<string, string> = {
+  help: 'Available commands: help, about, skills, projects, contact, clear',
+  about: 'Tharindu Devinda — AI undergraduate and full-stack developer.',
+  skills: 'React, TypeScript, Tailwind CSS, Java, Spring Boot, Python, and more.',
+  projects: 'Opening the projects section.',
+  contact: 'Opening the contact section.'
+};
 const containerVariants = {
   hidden: {
     opacity: 0
@@ -27,6 +42,47 @@ const itemVariants = {
   }
 };
 export function HeroSection() {
+  const [command, setCommand] = useState('');
+  const [entries, setEntries] = useState<TerminalEntry[]>([]);
+  const terminalRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const terminal = terminalRef.current;
+    if (terminal) {
+      terminal.scrollTo({
+        top: terminal.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
+  }, [entries]);
+
+  const handleCommand = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const submittedCommand = command.trim().toLowerCase();
+    if (!submittedCommand) return;
+
+    if (submittedCommand === 'clear') {
+      setEntries([]);
+      setCommand('');
+      return;
+    }
+
+    const response = terminalResponses[submittedCommand] ??
+      `Command not found: ${submittedCommand}. Type "help" to see available commands.`;
+    setEntries((currentEntries) => [
+      ...currentEntries,
+      { command: submittedCommand, response }
+    ]);
+
+    if (['about', 'skills', 'projects', 'contact'].includes(submittedCommand)) {
+      document.getElementById(submittedCommand)?.scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    setCommand('');
+  };
+
   return (
     <section
       className="relative min-h-screen flex items-center pt-20 overflow-hidden"
@@ -58,7 +114,7 @@ export function HeroSection() {
             className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
 
             I'm <span className="text-white">Tharindu Devinda</span>.<br />
-            <span className="text-slate-500 text-4xl">Undergraduate.</span>
+            <span className="text-slate-500 text-2xl md:text-3xl">AI Undergraduate</span>
           </motion.h1>
 
           <motion.p
@@ -106,20 +162,23 @@ export function HeroSection() {
             delay: 0.6,
             ease: [0.22, 1, 0.36, 1]
           }}
-          className="hidden lg:block relative">
+          className="relative">
 
-          <div className="glass-panel rounded-lg overflow-hidden shadow-2xl shadow-black/50">
+          <div
+            ref={terminalRef}
+            className="glass-panel scrollbar-hidden h-[25rem] overflow-x-hidden overflow-y-auto rounded-lg shadow-2xl shadow-black/50"
+          >
             {/* Terminal Header */}
             <div className="bg-slate-900 px-4 py-3 flex items-center gap-2 border-b border-slate-800">
               <div className="w-3 h-3 rounded-full bg-rose-500" />
               <div className="w-3 h-3 rounded-full bg-amber-500" />
               <div className="w-3 h-3 rounded-full bg-emerald-500" />
               <div className="ml-4 text-xs font-mono text-slate-500">
-                ~/dev/portfolio
+                ~/tharindudev/portfolio
               </div>
             </div>
             {/* Terminal Body */}
-            <div className="p-6 font-mono text-sm leading-relaxed">
+            <div className="px-6 pt-6 pb-8 font-mono text-sm leading-relaxed">
               <div className="flex text-emerald-400">
                 <span className="mr-2">➜</span>
                 <span className="text-cyan-400 mr-2">~</span>
@@ -142,21 +201,44 @@ export function HeroSection() {
               <div className="flex text-emerald-400 mt-4">
                 <span className="mr-2">➜</span>
                 <span className="text-cyan-400 mr-2">~</span>
-                <span className="w-2 h-5 bg-slate-400 animate-pulse inline-block align-middle" />
+                <span className="text-slate-300">Type "help" to get started.</span>
               </div>
+              <div className="mt-4 space-y-3" aria-live="polite">
+                {entries.map((entry, index) => (
+                  <div key={`${entry.command}-${index}`}>
+                    <div className="flex text-emerald-400">
+                      <span className="mr-2">➜</span>
+                      <span className="text-cyan-400 mr-2">~</span>
+                      <span className="text-slate-300">{entry.command}</span>
+                    </div>
+                    <div className="mt-1 text-slate-400">{entry.response}</div>
+                  </div>
+                ))}
+              </div>
+              <form onSubmit={handleCommand} className="mt-4 flex items-center text-emerald-400">
+                <span className="mr-2" aria-hidden="true">➜</span>
+                <span className="mr-2 text-cyan-400" aria-hidden="true">~</span>
+                <input
+                  aria-label="Terminal command"
+                  autoComplete="off"
+                  className="min-w-0 flex-1 bg-transparent text-slate-100 outline-none placeholder:text-slate-600"
+                  onChange={(event) => setCommand(event.target.value)}
+                  placeholder="enter a command"
+                  spellCheck={false}
+                  value={command}
+                />
+              </form>
             </div>
           </div>
 
           {/* Decorative floating elements */}
-          <div className="absolute -bottom-6 -left-6 glass-panel p-4 rounded-lg flex items-center gap-3">
+          <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-6 z-10 flex w-fit items-center gap-3 rounded-lg border border-white/10 bg-[#0f172a]/95 p-4 shadow-xl backdrop-blur-md">
             <div className="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400">
-              <ArrowUpIcon className="w-5 h-5" />
+              <GraduationCapIcon className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-mono text-slate-400">
-                Commits this week
-              </div>
-              <div className="text-lg font-bold text-slate-100">42</div>
+              <div className="text-xs font-mono text-slate-400">Education</div>
+              <div className="text-sm font-bold text-slate-100">B.Sc. (Hons.) in AI @ UoM</div>
             </div>
           </div>
         </motion.div>

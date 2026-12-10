@@ -1,12 +1,7 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import {
-  GithubIcon,
-  LinkedinIcon,
-  MailIcon,
-  SendIcon,
-  MessageCircle } from
-'lucide-react';
+import { SendIcon } from 'lucide-react';
+import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa6';
+import { MdEmail } from 'react-icons/md';
 export function ContactSection() {
   
   return (
@@ -63,34 +58,34 @@ export function ContactSection() {
               always open. I'll try my best to get back to you!
             </p>
 
-            <div className="flex gap-6">
+            <div className="flex gap-3">
               <a
                 href="https://github.com/tharindudev13"
-                className="text-slate-400 hover:text-amber-400 transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300 transition-all hover:-translate-y-0.5 hover:border-white/30 hover:text-white"
                 aria-label="GitHub">
 
-                <GithubIcon className="w-6 h-6" />
+                <FaGithub className="h-5 w-5" />
               </a>
               <a
                 href="https://www.linkedin.com/in/tharindudkodippili/"
-                className="text-slate-400 hover:text-amber-400 transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300 transition-all hover:-translate-y-0.5 hover:border-[#0A66C2]/40 hover:text-[#0A66C2]"
                 aria-label="LinkedIn">
 
-                <LinkedinIcon className="w-6 h-6" />
+                <FaLinkedin className="h-5 w-5" />
               </a>
               <a
                 href="https://wa.me/94768597275"
-                className="text-slate-400 hover:text-amber-400 transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300 transition-all hover:-translate-y-0.5 hover:border-[#25D366]/40 hover:text-[#25D366]"
                 aria-label="WhatsApp">
 
-                <MessageCircle className="w-6 h-6" />
+                <FaWhatsapp className="h-5 w-5" />
               </a>
               <a
                 href="mailto:tharindukodippili13@gmail.com"
-                className="text-slate-400 hover:text-amber-400 transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300 transition-all hover:-translate-y-0.5 hover:border-yellow-400/40 hover:text-yellow-400"
                 aria-label="Email">
 
-                <MailIcon className="w-6 h-6" />
+                <MdEmail className="h-5 w-5" />
               </a>
             </div>
           </motion.div>
