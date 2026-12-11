@@ -48,7 +48,7 @@ const projects: Project[] = [
     icon: 'edusource.png',
     githubUrl: 'https://github.com/tharindudev13/edusoure',
     liveUrl: 'https://www.edusource.lk',
-    image: 'https://www.edusource.lk/image.png',
+    image: 'edusource2.png',
     date: "2026/05/01"
   },
   
