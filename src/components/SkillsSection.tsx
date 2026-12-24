@@ -7,10 +7,12 @@ const skillCategories = [
   icon: <CodeIcon className="w-5 h-5 text-amber-400" />,
   skills: [
   'React',
+  "JavaScript",
   'TypeScript',
   'Tailwind CSS',
   'Redux',
-  'Next.js']
+  'Next.js'
+]
 
 },
 {
@@ -19,6 +21,7 @@ const skillCategories = [
   skills: [
   'Python',
   'Java',
+  'C',
   'Spring Boot',
   'Node.js',
   'Express.js',
@@ -30,7 +33,7 @@ const skillCategories = [
 {
   title: 'Tools & Others',
   icon: <WrenchIcon className="w-5 h-5 text-amber-400" />,
-  skills: ['Git', 'Docker', 'Postman', 'Figma']
+  skills: ['Git', 'Docker', 'Postman', 'Figma',]
 }];
 
 const containerVariants = {

@@ -17,7 +17,9 @@ import {
   SiRedux,
   SiSpring,
   SiTailwindcss,
-  SiTypescript
+  SiTypescript,
+  SiVercel,
+  SiCompilerexplorer
 } from 'react-icons/si';
 import { FaJava } from 'react-icons/fa6';
 import { Code2Icon } from 'lucide-react';
@@ -43,7 +45,9 @@ const technologyIcons: Record<string, IconType> = {
   Figma: SiFigma,
   JavaScript: SiJavascript,
   'Gemini API': SiGooglegemini,
-  'Next.js': SiNextdotjs
+  'Next.js': SiNextdotjs,
+  Vercel: SiVercel,
+  C: SiCompilerexplorer
 };
 
 const technologyColors: Record<string, string> = {
