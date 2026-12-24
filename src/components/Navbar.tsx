@@ -24,7 +24,7 @@ const navLinks = [
 }];
 
 
-const fileUrl = 'https://drive.google.com/file/d/1QZ_wNNzohdTM-yIDEbRkf2spZHFvVDU1/view?usp=sharing';
+const fileUrl = 'https://drive.google.com/file/d/1ljbaHCVNvtpB-SoMouroocUgsYSVqC5p/view?usp=sharing';
     
 
 
